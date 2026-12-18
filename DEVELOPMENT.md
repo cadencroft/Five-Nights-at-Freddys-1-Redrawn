@@ -138,7 +138,8 @@ I am a Software Engineering and Data Science Mathematics student at IUP, and I a
 - Added `incrementHighestNightReached` that increments the variable `highestNightReached` if the player completed the highest night unlocked.
 - Added functionality to save the game once the night is completed.
 - Added temporary image `game-over-screen` and functionality that runs `killPlayer`, which stops the game clock and transitions into the Game Over screen.
-- Added temporary keybind where pressing k initiated a death and calls `killPlayer`
+- Added temporary keybind where pressing k initiated a death and calls `killPlayer` for testing purposes.
+- Added functionality where pressing k initiates a temporary jumpscare, randomly choosing between freddy, chica, or foxy. Their head appears on the screen and then zooms in close to the camera, and then it disappears and the Game Over screen appears.
 
 
 ## **Problems and Solutions**

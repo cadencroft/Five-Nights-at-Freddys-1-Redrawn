@@ -4,54 +4,60 @@
 
 const assets = {
     leftDoorButton: {
-        on:     "images/doors-buttons/left-door-button-on.png",
-        off:    "images/doors-buttons/left-door-button-off.png"
+        on:             "images/doors-buttons/left-door-button-on.png",
+        off:            "images/doors-buttons/left-door-button-off.png"
     },
 
     leftLightButton: {
-        on:     "images/doors-buttons/left-light-button-on.png",
-        off:    "images/doors-buttons/left-light-button-off.png"
+        on:             "images/doors-buttons/left-light-button-on.png",
+        off:            "images/doors-buttons/left-light-button-off.png"
     },
 
     rightDoorButton: {
-        on:     "images/doors-buttons/right-door-button-on.png",
-        off:    "images/doors-buttons/right-door-button-off.png"
+        on:             "images/doors-buttons/right-door-button-on.png",
+        off:            "images/doors-buttons/right-door-button-off.png"
     },
 
     rightLightButton: {
-        on:     "images/doors-buttons/right-light-button-on.png",
-        off:    "images/doors-buttons/right-light-button-off.png"
+        on:             "images/doors-buttons/right-light-button-on.png",
+        off:            "images/doors-buttons/right-light-button-off.png"
     },
 
     monitorFrames: [
-                "images/monitor/monitor-frame0.png",
-                "images/monitor/monitor-frame1.png",
-                "images/monitor/monitor-frame2.png",
-                "images/monitor/monitor-frame3.png",
-                "images/monitor/monitor-frame4.png",
-                "images/monitor/monitor-frame5.png",
-                "images/monitor/monitor-frame6.png",
-                "images/monitor/monitor-frame7.png",
-                "images/monitor/monitor-frame8.png",
-                "images/monitor/monitor-frame9.png"
+                        "images/monitor/monitor-frame0.png",
+                        "images/monitor/monitor-frame1.png",
+                        "images/monitor/monitor-frame2.png",
+                        "images/monitor/monitor-frame3.png",
+                        "images/monitor/monitor-frame4.png",
+                        "images/monitor/monitor-frame5.png",
+                        "images/monitor/monitor-frame6.png",
+                        "images/monitor/monitor-frame7.png",
+                        "images/monitor/monitor-frame8.png",
+                        "images/monitor/monitor-frame9.png"
     ],
 
     nightText: {
-        1:      "images/text/night1-text.png",
-        2:      "images/text/night2-text.png",
-        3:      "images/text/night3-text.png",
-        4:      "images/text/night4-text.png",
-        5:      "images/text/night5-text.png"
+        1:              "images/text/night1-text.png",
+        2:              "images/text/night2-text.png",
+        3:              "images/text/night3-text.png",
+        4:              "images/text/night4-text.png",
+        5:              "images/text/night5-text.png"
     },
 
     timeText:{
-        12:     "images/text/time-12am-text.png",
-         1:     "images/text/time-1am-text.png",
-         2:     "images/text/time-2am-text.png",
-         3:     "images/text/time-3am-text.png",
-         4:     "images/text/time-4am-text.png",
-         5:     "images/text/time-5am-text.png",
-         6:     "images/text/time-6am-text.png",
+        12:             "images/text/time-12am-text.png",
+         1:             "images/text/time-1am-text.png",
+         2:             "images/text/time-2am-text.png",
+         3:             "images/text/time-3am-text.png",
+         4:             "images/text/time-4am-text.png",
+         5:             "images/text/time-5am-text.png",
+         6:             "images/text/time-6am-text.png",
+    },
+
+    animatronicJumpscares: {
+        freddy:         "images/animatronics/freddy-head.png",
+        chica:          "images/animatronics/chica-head.png",
+        bonnie:         "images/animatronics/bonnie-head.png",
     }
 };
 
@@ -154,7 +160,9 @@ const elements = {
     cameraBackground:           document.getElementById("camera-background"),
 
     nightCompleteScreen:        document.getElementById("night-complete-screen"),
-    gameOverScreen:             document.getElementById("game-over-screen")
+    gameOverScreen:             document.getElementById("game-over-screen"),
+
+    jumpscareImage:             document.getElementById("jumpscare-image")
 }
 
 //  ====================================================================================
@@ -177,6 +185,8 @@ const nightButtons = {
     4:                      elements.nightSelectNight4Text,
     5:                      elements.nightSelectNight5Text,
 }
+
+
 
 //  ====================================================================================
 //* EVENT LISTENERS
@@ -640,7 +650,14 @@ function incrementHighestNightReached(){
 function killPlayer(){
 
     stopGameClock();
-    transitionIntoGameOver();
+
+    const randAnimatronic = chooseRandomAnimatronicJumpscare();
+
+    playJumpscare(randAnimatronic)
+
+    setTimeout(() => hideJumpscare(), 1000);
+    setTimeout(() => transitionIntoGameOver(), 1000);
+
 
 };
 
@@ -1095,4 +1112,48 @@ function toggleTestChicaAppearance(){
         gameState.testChicaAppearance = "off";
     }
     console.log("Chica: ", gameState.testChicaAppearance);
+}
+
+function chooseRandomAnimatronicJumpscare(){
+    const animatronicList = ["freddy", "chica", "bonnie"]
+
+    const index = Math.floor(Math.random() * 3)
+
+    const randAnimatronic = animatronicList[index]
+
+    return randAnimatronic
+}
+
+
+//  ====================================================================================
+//* ANIMATRONICS
+//  ====================================================================================
+
+
+
+function playJumpscare(animatronic){
+
+    elements.jumpscareImage.src = assets.animatronicJumpscares[animatronic]
+
+    elements.jumpscareImage.style.opacity = 1;
+
+    if(animatronic == "freddy"){
+        elements.jumpscareImage.style.animation = "freddyJumpscareZoom 0.4s forwards";
+    }
+
+    else if(animatronic == "chica"){
+        elements.jumpscareImage.style.animation = "chicaJumpscareZoom 0.4s forwards";
+
+    }
+
+    else if(animatronic == "bonnie"){
+        elements.jumpscareImage.style.animation = "bonnieJumpscareZoom 0.4s forwards";
+        
+    }
+
+}
+
+function hideJumpscare(){
+
+    elements.jumpscareImage.style.opacity = 0;
 }

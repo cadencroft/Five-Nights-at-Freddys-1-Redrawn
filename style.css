@@ -25,6 +25,14 @@
 300-399: User Interface
     300 user-interface
 
+400: Screens
+    400 night-complete-screen
+    400 game-over-screen
+
+
+450: Jumpscares
+    450 jumpscare-image
+
 
 500-599: Overlays
     500 fade-black-screen
@@ -53,6 +61,43 @@
         opacity: 0;
     }
 }
+
+@keyframes freddyJumpscareZoom{
+
+    0% {
+        transform: translate(-50%, -250%) scale(5);
+    }
+
+    100% {
+        transform: translate(-50%, -250%) scale(18);
+    }
+
+}
+
+@keyframes chicaJumpscareZoom{
+
+    0% {
+        transform: translate(-50%, -50%) scale(5);
+    }
+
+    100% {
+        transform: translate(-50%, -250%) scale(18);
+    }
+
+}
+
+@keyframes bonnieJumpscareZoom{
+
+    0% {
+        transform: translate(-50%, -50%) scale(5);
+    }
+
+    100% {
+        transform: translate(80%, -350%) scale(18);
+    }
+
+}
+
 /* 
   ====================================================================================
 * General
@@ -691,3 +736,22 @@ body {
 }
 
 
+/* ====================================================================================
+* ANIMATRONIC JUMPSCARES
+==================================================================================== */
+
+#jumpscare-image{
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform-origin: center center;
+
+    z-index: 450;
+
+    opacity: 0;
+    pointer-events: none;
+
+
+}
