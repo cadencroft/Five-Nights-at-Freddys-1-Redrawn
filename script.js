@@ -151,7 +151,9 @@ const elements = {
     cam5Button:                 document.getElementById("cam-5-button"),
     cam6Button:                 document.getElementById("cam-6-button"),
     cam7Button:                 document.getElementById("cam-7-button"),
-    cameraBackground:           document.getElementById("camera-background")
+    cameraBackground:           document.getElementById("camera-background"),
+
+    nightCompleteScreen:        document.getElementById("night-complete-screen")
 }
 
 //  ====================================================================================
@@ -162,7 +164,8 @@ const screens = {
     title:                  elements.titleScreen,
     options:                elements.optionsMenu,
     nightSelect:            elements.nightSelectScreen,
-    gameWorld:              elements.gameWorld
+    gameWorld:              elements.gameWorld,
+    nightComplete:          elements.nightCompleteScreen
 }
 
 const nightButtons = {
@@ -425,6 +428,8 @@ function hideUserInterface(){
 
 function transitionIntoGame(){
 
+    hideNightSelectButtons();
+
     console.log("1");
     
     fadeToBlack(2);
@@ -460,6 +465,7 @@ function initializeNight(){
     initializeLights();
 
     initializeMonitor();
+    showMonitorButton();
 
     initializeCamera();
 
@@ -518,6 +524,7 @@ function updateCurrentNightText(){
 function initializeHour(){
 
     gameState.currentHour = 12;
+    elements.gameTimeText.src = assets.timeText[12];
 };
 
 
@@ -544,6 +551,7 @@ function advanceHour(){
 
             console.log("MADE IT TO 6AM!!!"); //TODO Debug
             stopGameClock();
+            transitionIntoNightComplete();
         }
 
 };
@@ -589,6 +597,18 @@ function gameLoop(){
 
 };
 
+function transitionIntoNightComplete(){
+
+    hideUserInterface();
+    hideMonitorButton();
+    initializeMonitor();
+    hideCameraUI();
+
+    switchToScreen("nightComplete");
+
+    setTimeout(() => switchToScreen("title"), 5000)
+
+};
 
 
 
@@ -779,9 +799,14 @@ function makeMonitorButtonHidden(){
     elements.monitorButton.style.opacity = 0;
 };
 
-function makeMonitorButtonVisible(){
+function showMonitorButton(){
     elements.monitorButton.style.opacity = 1;
     elements.monitorButtonHitbox.style.pointerEvents = "auto";
+};
+
+function hideMonitorButton(){
+    elements.monitorButton.style.opacity = 0;
+    elements.monitorButtonHitbox.style.pointerEvents = "none";
 };
 
 function flipMonitorUp(){
@@ -847,7 +872,7 @@ function playMonitorDownAnimation(callback){
             gameState.monitorStatus = "down";
 
             if(gameState.currentScreen == "gameWorld" && gameState.mouseInMonitorButtonHitbox == "no"){
-                makeMonitorButtonVisible();
+                showMonitorButton();
             }
 
             if(callback){
@@ -860,8 +885,8 @@ function playMonitorDownAnimation(callback){
 function mouseLeaveMonitorButtonHitboxEvent(){
     gameState.mouseInMonitorButtonHitbox = "no";
 
-    if (gameState.monitorAnimationState == "finished"){
-        makeMonitorButtonVisible();
+    if (gameState.monitorAnimationState == "finished" && gameState.currentScreen == "gameWorld"){
+        showMonitorButton();
     }
 
 };
@@ -878,7 +903,6 @@ function initializeMonitor(){
     elements.cameraButtonsDiv.style.opacity = 0;
     elements.cameraBackground.style.opacity = 0;
 
-    makeMonitorButtonVisible();
 };
 
 //  ====================================================================================
@@ -896,7 +920,7 @@ function showCameraUI(){
     elements.cameraBackground.style.opacity = 0.4;  
     
     if(gameState.mouseInMonitorButtonHitbox == "no"){
-        makeMonitorButtonVisible();
+        showMonitorButton();
     }  
 };
 

@@ -129,6 +129,14 @@ I am a Software Engineering and Data Science Mathematics student at IUP, and I a
 - Created the main `gameLoop` function that activates as soon as the screen fades in from black. It is stopped once the variable `gameRunning` is false. The `gameLoop` function uses the `requestAnimationFrame` function to ensure it is in sync with the browser.
 - Added the "Night X" text to the UI in the game. It's source image updates in `updateCurrentNightText`, along with the "Night X" in the fade black screen.
 
+### 12/17/26
+- Added temporary image `night-complete-screen` into `screens` folder.
+- Added functionality that makes the `night-complete-screen` appear when the game reaches 6am. This requires the funciton `transitionIntoNightComplete`, which is called inside `advanceHour` when the current hour equals 6. This function calls `hideUserInterface` and `hideMonitorButton` to remove those elements from the screen. It also calls `switchToScreen("nightComplete")`.
+- Renamed `makeMonitorButtonVisible` to `showMonitorButton`
+- Moved `showMonitorButton` outside of `initializeMonitor` so the monitor can be initialized without showing the button.
+- Modified `mouseLeaveMonitorButtonHitboxEvent` to only show the monitor button if the current screen is the gameWorld. This fixes the issue where the monitor button will show on the title screen if the game ends with the cursor hovering over it.
+
+
 
 ## **Problems and Solutions**
 
@@ -167,7 +175,10 @@ I am a Software Engineering and Data Science Mathematics student at IUP, and I a
 
 **Solution:** I used a callback function, which means that I passed the `showCameraUI` function into the `playMonitorAnimationUp` function so it will run it after the animation is done. This also allows me to pass in other functions to make other UI appear after the animation finishes (such as a Night Select menu or Options menu).
 
-### ADD THE MONITOR BUG STUFF
+### Game Elements Appear on Title Screen after Game Ends 12/17/26
+**Problem:** When the night reached 6am, the screen transitions to the night complete screen, then to the title screen. When this happens, the gameWorld Ui such as the current night text, time text appears. Also, if you leave the mouse in the monitor button hitbox, it will allow the monitor button to appear in the title screen.
+
+**Solution:** I used `hideUserInterface`, `hideMonitorButton`, `initializeMonitor` and `hideCameraUI` to hide all of the game elements. Additionally, in the `mouseLeaveMonitorButtonHitboxEvent` function, I made it so it only shows the monitor if the current screen is in the gameWorld.
 
 
 ## **Needs Fixed / Changed**
