@@ -4,60 +4,60 @@
 
 const assets = {
     leftDoorButton: {
-        on:             "images/doors-buttons/left-door-button-on.png",
-        off:            "images/doors-buttons/left-door-button-off.png"
+        on:             "assets/images/office/buttons/left-door-button-on.png",
+        off:            "assets/images/office/buttons/left-door-button-off.png"
     },
 
     leftLightButton: {
-        on:             "images/doors-buttons/left-light-button-on.png",
-        off:            "images/doors-buttons/left-light-button-off.png"
+        on:             "assets/images/office/buttons/left-light-button-on.png",
+        off:            "assets/images/office/buttons/left-light-button-off.png"
     },
 
     rightDoorButton: {
-        on:             "images/doors-buttons/right-door-button-on.png",
-        off:            "images/doors-buttons/right-door-button-off.png"
+        on:             "assets/images/office/buttons/right-door-button-on.png",
+        off:            "assets/images/office/buttons/right-door-button-off.png"
     },
 
     rightLightButton: {
-        on:             "images/doors-buttons/right-light-button-on.png",
-        off:            "images/doors-buttons/right-light-button-off.png"
+        on:             "assets/images/office/buttons/right-light-button-on.png",
+        off:            "assets/images/office/buttons/right-light-button-off.png"
     },
 
     monitorFrames: [
-                        "images/monitor/monitor-frame0.png",
-                        "images/monitor/monitor-frame1.png",
-                        "images/monitor/monitor-frame2.png",
-                        "images/monitor/monitor-frame3.png",
-                        "images/monitor/monitor-frame4.png",
-                        "images/monitor/monitor-frame5.png",
-                        "images/monitor/monitor-frame6.png",
-                        "images/monitor/monitor-frame7.png",
-                        "images/monitor/monitor-frame8.png",
-                        "images/monitor/monitor-frame9.png"
+                        "assets/images/monitor/animation/monitor-frame0.png",
+                        "assets/images/monitor/animation/monitor-frame1.png",
+                        "assets/images/monitor/animation/monitor-frame2.png",
+                        "assets/images/monitor/animation/monitor-frame3.png",
+                        "assets/images/monitor/animation/monitor-frame4.png",
+                        "assets/images/monitor/animation/monitor-frame5.png",
+                        "assets/images/monitor/animation/monitor-frame6.png",
+                        "assets/images/monitor/animation/monitor-frame7.png",
+                        "assets/images/monitor/animation/monitor-frame8.png",
+                        "assets/images/monitor/animation/monitor-frame9.png"
     ],
 
     nightText: {
-        1:              "images/text/night1-text.png",
-        2:              "images/text/night2-text.png",
-        3:              "images/text/night3-text.png",
-        4:              "images/text/night4-text.png",
-        5:              "images/text/night5-text.png"
+        1:              "assets/images/shared/text/night1-text.png",
+        2:              "assets/images/shared/text/night2-text.png",
+        3:              "assets/images/shared/text/night3-text.png",
+        4:              "assets/images/shared/text/night4-text.png",
+        5:              "assets/images/shared/text/night5-text.png"
     },
 
     timeText:{
-        12:             "images/text/time-12am-text.png",
-         1:             "images/text/time-1am-text.png",
-         2:             "images/text/time-2am-text.png",
-         3:             "images/text/time-3am-text.png",
-         4:             "images/text/time-4am-text.png",
-         5:             "images/text/time-5am-text.png",
-         6:             "images/text/time-6am-text.png",
+        12:             "assets/images/office/ui/time-12am-text.png",
+         1:             "assets/images/office/ui/time-1am-text.png",
+         2:             "assets/images/office/ui/time-2am-text.png",
+         3:             "assets/images/office/ui/time-3am-text.png",
+         4:             "assets/images/office/ui/time-4am-text.png",
+         5:             "assets/images/office/ui/time-5am-text.png",
+         6:             "assets/images/office/ui/time-6am-text.png",
     },
 
     animatronicJumpscares: {
-        freddy:         "images/animatronics/freddy-head.png",
-        chica:          "images/animatronics/chica-head.png",
-        bonnie:         "images/animatronics/bonnie-head.png",
+        freddy:         "assets/images/animatronics/freddy/freddy-head.png",
+        chica:          "assets/images/animatronics/chica/chica-head.png",
+        bonnie:         "assets/images/animatronics/bonnie/bonnie-head.png",
     }
 };
 
@@ -1031,12 +1031,12 @@ function switchCamera(newCamera){
 
 function setCameraButton(camera, state){
     //Changes the path of the respective camera button using string manipulation
-    elements[`cam${camera}Button`].src = `images/monitor/cam-${camera}-button-${state}.png`;
+    elements[`cam${camera}Button`].src = `assets/images/monitor/camera-buttons/cam-${camera}-button-${state}.png`;
 
 }
 
 function setCameraBackground(camera){
-    elements.cameraBackground.src = `images/monitor/cam-${camera}.png`;
+    elements.cameraBackground.src = `assets/images/monitor/camera-backgrounds/cam-${camera}.png`;
 
 };
 

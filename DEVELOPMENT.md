@@ -145,6 +145,7 @@ I am a Software Engineering and Data Science Mathematics student at IUP, and I a
 ### 12/18/26
 - Added the sprites for `power-left-text`, `usage-text` and all 4 stages of `usage-bars`.
 - Formatted the Power Left text, Usage text, and Usage Bars to the bottom left of the screen.
+- Completely restructured the project image file tree to be organized more logically.
 
 
 
