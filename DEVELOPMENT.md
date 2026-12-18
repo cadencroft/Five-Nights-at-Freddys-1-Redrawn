@@ -146,6 +146,8 @@ I am a Software Engineering and Data Science Mathematics student at IUP, and I a
 - Added the sprites for `power-left-text`, `usage-text` and all 4 stages of `usage-bars`.
 - Formatted the Power Left text, Usage text, and Usage Bars to the bottom left of the screen.
 - Completely restructured the project image file tree to be organized more logically.
+- Added functionality that if one door light is on and the other turns on, the former light turns off with a little flicker. This forces only one door light to be on at any given time
+- Added a small delay for turning the door lights off when the monitor flips up
 
 
 

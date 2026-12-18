@@ -758,6 +758,12 @@ function toggleLeftLight(){
         turnLightOff("left");
         
     }
+
+    if (gameState.rightLightState == "on"){
+        setTimeout(() => turnLightOff("right"),100);
+        setTimeout(() => turnLightOn("right"),125);
+        setTimeout(() => turnLightOff("right"),150);
+    }
 };
 
 function toggleRightLight(){
@@ -770,6 +776,12 @@ function toggleRightLight(){
 
         turnLightOff("right");
         
+    }
+
+    if (gameState.leftLightState == "on"){
+        setTimeout(() => turnLightOff("left"),100);
+        setTimeout(() => turnLightOn("left"),125);
+        setTimeout(() => turnLightOff("left"),150);
     }
 };
 
@@ -876,8 +888,8 @@ function hideMonitorButton(){
 function flipMonitorUp(){
 
     //Force door lights off
-    turnLightOff("left");
-    turnLightOff("right");
+    setTimeout(() => turnLightOff("left"), 500);
+    setTimeout(() => turnLightOff("right"), 500);
 
     // showCameraUI is sent as a callback to play when the animation is finished
     playMonitorUpAnimation(showCameraUI);
