@@ -476,6 +476,35 @@ body {
 
 }
 
+#game-power-left-text{
+    left: 21px;
+    bottom: 75px;
+
+    transform: scale(0.3);
+    transform-origin: bottom left;
+    
+
+}
+
+#game-usage-text{
+    left: 20px;
+    bottom: 20px;
+
+    transform: scale(0.3);
+    transform-origin: bottom left;
+
+}
+
+#game-usage-bars{
+    left: 135px;
+    bottom: 20px;
+
+    transform: scale(0.4);
+
+    transform-origin: bottom left;
+
+
+}
 
 /* 
   ====================================================================================

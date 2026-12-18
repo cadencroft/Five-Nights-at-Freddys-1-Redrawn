@@ -142,6 +142,11 @@ I am a Software Engineering and Data Science Mathematics student at IUP, and I a
 - Added functionality where pressing k initiates a temporary jumpscare, randomly choosing between freddy, chica, or foxy. Their head appears on the screen and then zooms in close to the camera, and then it disappears and the Game Over screen appears.
 - Added temporary functionality where if you press p, there is a 1/5 chance of a jump scare when the monitor goes down.
 
+### 12/18/26
+- Added the sprites for `power-left-text`, `usage-text` and all 4 stages of `usage-bars`.
+- Formatted the Power Left text, Usage text, and Usage Bars to the bottom left of the screen.
+
+
 
 ## **Problems and Solutions**
 
