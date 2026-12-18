@@ -135,7 +135,8 @@ I am a Software Engineering and Data Science Mathematics student at IUP, and I a
 - Renamed `makeMonitorButtonVisible` to `showMonitorButton`
 - Moved `showMonitorButton` outside of `initializeMonitor` so the monitor can be initialized without showing the button.
 - Modified `mouseLeaveMonitorButtonHitboxEvent` to only show the monitor button if the current screen is the gameWorld. This fixes the issue where the monitor button will show on the title screen if the game ends with the cursor hovering over it.
-
+- Added `incrementHighestNightReached` that increments the variable `highestNightReached` if the player completed the highest night unlocked.
+- Added functionality to save the game once the night is completed
 
 
 ## **Problems and Solutions**

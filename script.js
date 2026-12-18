@@ -606,11 +606,32 @@ function transitionIntoNightComplete(){
 
     switchToScreen("nightComplete");
 
+    incrementHighestNightReached();
+
     setTimeout(() => switchToScreen("title"), 5000)
 
 };
 
 
+//  ====================================================================================
+//* NIGHT PROGRESSION
+//  ====================================================================================
+
+function incrementHighestNightReached(){
+
+    console.log(gameState.highestNightReached)
+
+    console.log(gameState.currentNight == gameState.highestNightReached && gameState.highestNightReached < 5)
+
+    if(gameState.currentNight == gameState.highestNightReached && gameState.highestNightReached < 5){
+        gameState.highestNightReached++;
+
+        console.log(gameState.highestNightReached)
+
+        saveGameData();
+    }
+
+};
 
 
 //  ====================================================================================
