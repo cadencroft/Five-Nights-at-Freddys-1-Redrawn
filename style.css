@@ -350,7 +350,7 @@ body {
 
 /* 
   ====================================================================================
-* NIGHT COMPLETE SCREEN
+* GAME ENDINGS SCREENS
   ==================================================================================== 
 */
 
@@ -370,6 +370,21 @@ body {
     transition: 0.25s;
 }
 
+#game-over-screen {
+    width: 1280px;
+    height: 720px;
+
+    position: absolute;
+    left: 0;
+    top: 0;
+
+    opacity: 0;
+    pointer-events: none;
+
+    z-index: 400;    
+
+    transition: 0.25s;
+}
 
 
 /* 

@@ -61,7 +61,7 @@ const assets = {
 
 const gameState = {
 
-    currentScreen:                  "title",        // title | nightSelect | options | gameWorld | gameOver
+    currentScreen:                  "title",        // title | nightSelect | options | gameWorld | nightComplete | gameOver
     currentNight:                    1,             // 1 | 2 | 3 | 4 | 5
     highestNightReached:             1,             // 1 | 2 | 3 | 4 | 5
 
@@ -153,7 +153,8 @@ const elements = {
     cam7Button:                 document.getElementById("cam-7-button"),
     cameraBackground:           document.getElementById("camera-background"),
 
-    nightCompleteScreen:        document.getElementById("night-complete-screen")
+    nightCompleteScreen:        document.getElementById("night-complete-screen"),
+    gameOverScreen:             document.getElementById("game-over-screen")
 }
 
 //  ====================================================================================
@@ -165,7 +166,8 @@ const screens = {
     options:                elements.optionsMenu,
     nightSelect:            elements.nightSelectScreen,
     gameWorld:              elements.gameWorld,
-    nightComplete:          elements.nightCompleteScreen
+    nightComplete:          elements.nightCompleteScreen,
+    gameOver:               elements.gameOverScreen
 }
 
 const nightButtons = {
@@ -597,6 +599,13 @@ function gameLoop(){
 
 };
 
+
+
+
+//  ====================================================================================
+//* NIGHT PROGRESSION / GAME OVER / COMPLETE NIGHT
+//  ====================================================================================
+
 function transitionIntoNightComplete(){
 
     hideUserInterface();
@@ -611,11 +620,6 @@ function transitionIntoNightComplete(){
     setTimeout(() => switchToScreen("title"), 5000)
 
 };
-
-
-//  ====================================================================================
-//* NIGHT PROGRESSION
-//  ====================================================================================
 
 function incrementHighestNightReached(){
 
@@ -632,6 +636,27 @@ function incrementHighestNightReached(){
     }
 
 };
+
+function killPlayer(){
+
+    stopGameClock();
+    transitionIntoGameOver();
+
+};
+
+function transitionIntoGameOver(){
+
+    hideUserInterface();
+    hideMonitorButton();
+    initializeMonitor();
+    hideCameraUI();
+
+    switchToScreen("gameOver");
+
+    setTimeout(() => switchToScreen("title"), 5000)
+}
+
+
 
 
 //  ====================================================================================
@@ -1013,6 +1038,10 @@ function handleKeyboardInput(event){
 
     else if (event.key.toLowerCase() == "i"){
         advanceHour();
+    }
+
+    else if (event.key.toLowerCase() == "k"){
+        killPlayer();
     }
 
     else if (event.key.toLowerCase() == "r"){
