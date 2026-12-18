@@ -148,6 +148,8 @@ I am a Software Engineering and Data Science Mathematics student at IUP, and I a
 - Completely restructured the project image file tree to be organized more logically.
 - Added functionality that if one door light is on and the other turns on, the former light turns off with a little flicker. This forces only one door light to be on at any given time
 - Added a small delay for turning the door lights off when the monitor flips up
+- Added `powerUsage` and `powerRemaining` gameState variables.
+- Added functionality that increases and decreases `powerUsage` depending on if a light turns on/off, if a door opens/closes, and if the monitor does up/down. This also updates the usage bars sprite on screen
 
 
 

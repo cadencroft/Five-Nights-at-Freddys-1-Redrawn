@@ -58,7 +58,17 @@ const assets = {
         freddy:         "assets/images/animatronics/freddy/freddy-head.png",
         chica:          "assets/images/animatronics/chica/chica-head.png",
         bonnie:         "assets/images/animatronics/bonnie/bonnie-head.png",
+    },
+
+    usageBars: {
+        1:              "assets/images/office/ui/usage-bars-1.png",
+        2:              "assets/images/office/ui/usage-bars-2.png",
+        3:              "assets/images/office/ui/usage-bars-3.png",
+        4:              "assets/images/office/ui/usage-bars-4.png"
+
     }
+
+
 };
 
 // ====================================================================================
@@ -73,6 +83,9 @@ const gameState = {
 
     currentHour:                    12,             // 12 | 1 | 2 | 3 | 4 | 5 | 6
     gameRunning:                    false,          // true | false
+
+    powerUsage:                     1,              // 1 | 2 | 3 | 4
+    powerRemaining:                 99,             // 99 | 98 | ... | 2 | 1 | 0
 
     leftDoorState:                  "open",         // open | closed
     rightDoorState:                 "open",         // open | closed
@@ -120,6 +133,9 @@ const elements = {
     userInterface:              document.getElementById("user-interface"),
     gameTimeText:               document.getElementById("game-time-text"),
     gameNightText:              document.getElementById("game-night-text"),
+    gameUsageBars:              document.getElementById("game-usage-bars"),
+    
+
 
     gameWorld:                  document.getElementById("game-world"),
     leftDoorButton:             document.getElementById("left-door-button"),
@@ -484,6 +500,8 @@ function initializeNight(){
 
     initializeHour();
 
+    initializePower();
+
 };
 
 function fadeToBlack(seconds){
@@ -674,6 +692,36 @@ function transitionIntoGameOver(){
     setTimeout(() => switchToScreen("title"), 5000)
 }
 
+//  ====================================================================================
+//* BATTERY / POWER DRAINAGE
+//  ====================================================================================
+
+function initializePower(){
+    gameState.powerRemaining = 99;
+    gameState.powerUsage = 1;
+    elements.gameUsageBars.src = assets.usageBars[1]
+};
+
+function updatePowerUsage(){
+    elements.gameUsageBars.src = assets.usageBars[gameState.powerUsage];
+    console.log(gameState.powerUsage)
+};
+
+function incrementPowerUsage(){
+    gameState.powerUsage++;
+    updatePowerUsage();
+}
+
+function decrementPowerUsage(){
+    gameState.powerUsage--;
+    updatePowerUsage();
+}
+
+
+
+
+
+
 
 
 
@@ -685,11 +733,13 @@ function toggleLeftDoor(){
     if (gameState.leftDoorState == "open") {
 
         closeDoor("left");
+        incrementPowerUsage();
         
     }
     else {
 
         openDoor("left");
+        decrementPowerUsage();
         
     }
 };
@@ -698,11 +748,13 @@ function toggleRightDoor(){
     if (gameState.rightDoorState == "open") {
 
         closeDoor("right");
+        incrementPowerUsage();
         
     }
     else {
 
         openDoor("right");
+        decrementPowerUsage();
         
     }
 };
@@ -751,11 +803,13 @@ function toggleLeftLight(){
     if (gameState.leftLightState == "off") {
 
         turnLightOn("left");
+        incrementPowerUsage();
         
     }
     else {
 
         turnLightOff("left");
+        decrementPowerUsage();
         
     }
 
@@ -763,6 +817,8 @@ function toggleLeftLight(){
         setTimeout(() => turnLightOff("right"),100);
         setTimeout(() => turnLightOn("right"),125);
         setTimeout(() => turnLightOff("right"),150);
+
+        decrementPowerUsage();
     }
 };
 
@@ -770,11 +826,13 @@ function toggleRightLight(){
     if (gameState.rightLightState == "off") {
 
         turnLightOn("right");
+        incrementPowerUsage();
 
     }
     else {
 
         turnLightOff("right");
+        decrementPowerUsage();
         
     }
 
@@ -782,6 +840,8 @@ function toggleRightLight(){
         setTimeout(() => turnLightOff("left"),100);
         setTimeout(() => turnLightOn("left"),125);
         setTimeout(() => turnLightOff("left"),150);
+
+        decrementPowerUsage();
     }
 };
 
@@ -863,11 +923,13 @@ function toggleMonitor(){
     if (gameState.monitorStatus == "down") {
 
         flipMonitorUp();
+        incrementPowerUsage();
 
     }
     else {
         
         flipMonitorDown();
+        decrementPowerUsage();
     }
 };
 
@@ -887,9 +949,17 @@ function hideMonitorButton(){
 
 function flipMonitorUp(){
 
+    // If the lights are on, the power usage needs decreased when the monitor flips up since it forces the lights off
+    if (gameState.leftLightState == "on" || gameState.rightLightState == "on"){
+        decrementPowerUsage();
+    }
+
+
     //Force door lights off
     setTimeout(() => turnLightOff("left"), 500);
     setTimeout(() => turnLightOff("right"), 500);
+
+    
 
     // showCameraUI is sent as a callback to play when the animation is finished
     playMonitorUpAnimation(showCameraUI);
