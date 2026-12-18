@@ -82,6 +82,7 @@ const gameState = {
 
     testBonnieAppearance:           "off",          // off | on     //TODO REMOVE LATER
     testChicaAppearance:            "off",          // off | on     //TODO REMOVE LATER 
+    prankJumpscareEnabled:          false,          // true | false //TODO REMOVE LATER 
 
     monitorStatus:                  "down",         // down | up
     monitorAnimationState:          "finished",     // finished | inProgress
@@ -570,7 +571,7 @@ function advanceHour(){
 
 function startGameClock(){
 
-    const hourLengthInSeconds = 3;
+    const hourLengthInSeconds = 10;
 
     gameClockInterval = setInterval(advanceHour, hourLengthInSeconds * 1000);
 
@@ -911,9 +912,22 @@ function playMonitorUpAnimation(callback){
 
 function flipMonitorDown(){
     
-    hideCameraUI()
+    hideCameraUI();
 
     playMonitorDownAnimation();
+
+
+    // TODO REMOVE LATER
+    if (gameState.prankJumpscareEnabled && gameState.currentScreen == "gameWorld"){
+
+        const num = Math.floor(Math.random() * 5);
+
+        console.log(num);
+
+        if (num == 1){
+            killPlayer();
+        }
+    }
     
 };
 
@@ -1063,6 +1077,10 @@ function handleKeyboardInput(event){
 
     else if (event.key.toLowerCase() == "r"){
         location.reload();
+    }
+
+    else if (event.key.toLowerCase() == "p"){
+        gameState.prankJumpscareEnabled = true;
     }
 
     else if (event.key.toLowerCase() == "s"){
