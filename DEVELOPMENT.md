@@ -154,6 +154,10 @@ I am a Software Engineering and Data Science Mathematics student at IUP, and I a
 - Added functions that decrement the power remaining percentage by an amount, and that update the display.
 - Added temporary keybind m that decrements the power by 1%
 - Now initializes the power usage to 1 and the power remaining to 99% and updates the sprites upon loading a new game.
+- Added system within `gameLoop` to calculate the delta time between last frame and the current frame. This is used to calculate how much the power percentage should decreased, and will be used for calculating animatronic movement.
+- Added a dictionary `gameConfiguration` that holds `powerDrainRatePerSecond` which specifies how quickly the power drains at each usage level.
+- Added feature that calls `killPlayer` when power reaches 0. Will be replaced with a freddy scene in the future
+
 
 
 ## **Problems and Solutions**

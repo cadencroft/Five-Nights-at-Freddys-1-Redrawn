@@ -101,7 +101,21 @@ const gameState = {
     monitorAnimationState:          "finished",     // finished | inProgress
     mouseInMonitorButtonHitbox:     "no",           // no | yes
 
-    currentCamera:                  "1a"            // 1a | 1b | 1c | 2a | 2b | 3 | 4a | 4b | 5 | 6 | 7
+    currentCamera:                  "1a",            // 1a | 1b | 1c | 2a | 2b | 3 | 4a | 4b | 5 | 6 | 7
+
+    // Variables for the game clock
+    lastFrameTime:                  0
+}
+
+const gameConfiguration = {
+
+    // Usage 1 drains 0.1% per second, Usage 2 drains 0.2% per second, etc.
+    powerDrainRatesPerSecond: {
+        1: 0.1,
+        2: 0.2,
+        3: 0.3,
+        4: 0.4
+    }
 }
 
 //  ====================================================================================
@@ -203,6 +217,7 @@ const nightButtons = {
     4:                      elements.nightSelectNight4Text,
     5:                      elements.nightSelectNight5Text,
 }
+
 
 
 
@@ -590,7 +605,7 @@ function advanceHour(){
 
 function startGameClock(){
 
-    const hourLengthInSeconds = 100;
+    const hourLengthInSeconds = 10;
 
     gameClockInterval = setInterval(advanceHour, hourLengthInSeconds * 1000);
 
@@ -609,18 +624,37 @@ function stopGameClock(){
 
 function startGameLoop(){
 
+    gameState.lastFrameTime = performance.now()
+
+    console.log(gameState.lastFrameTime)
+
     //This starts the loop of the gameLoop function
     requestAnimationFrame(gameLoop); 
 };
 
 
-function gameLoop(){
+function gameLoop(currentFrameTime){
 
     if (!gameState.gameRunning){
         return;
     }
 
-    console.log("Game Loop")
+    const deltaTime = currentFrameTime - gameState.lastFrameTime
+
+    gameState.lastFrameTime = currentFrameTime;
+
+    // console.log(deltaTime)
+
+    const deltaTimeInSeconds = deltaTime / 1000;
+
+
+    drainPower(deltaTimeInSeconds);
+
+
+    if(checkPowerDepleted()){
+        killPlayer();
+    };
+
 
     // TODO All animatronic logic goes here
 
@@ -628,6 +662,15 @@ function gameLoop(){
     requestAnimationFrame(gameLoop);
 
 };
+
+function checkPowerDepleted(){
+
+    if (gameState.powerRemaining <= 0){
+        return true;
+    }
+
+
+}
 
 
 
@@ -707,7 +750,7 @@ function initializePower(){
 
 function updatePowerUsage(){
     elements.gameUsageBars.src = assets.usageBars[gameState.powerUsage];
-    console.log(gameState.powerUsage)
+    // console.log(gameState.powerUsage)
 };
 
 function incrementPowerUsage(){
@@ -721,7 +764,7 @@ function decrementPowerUsage(){
 }
 
 function updatePowerRemaining(){
-    elements.gamePowerRemaining.textContent = `${gameState.powerRemaining}%`
+    elements.gamePowerRemaining.textContent = `${Math.ceil(gameState.powerRemaining)}%`
 };
 
 function decrementPowerRemaining(amount){
@@ -730,7 +773,15 @@ function decrementPowerRemaining(amount){
 };
 
 
+function drainPower(deltaTimeInSeconds){
 
+    const drainRatePerSecond = gameConfiguration.powerDrainRatesPerSecond[gameState.powerUsage]
+
+    const drainAmount = drainRatePerSecond * deltaTimeInSeconds;
+
+    decrementPowerRemaining(drainAmount)
+
+};
 
 
 
