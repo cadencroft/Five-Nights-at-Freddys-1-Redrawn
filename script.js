@@ -700,7 +700,9 @@ function transitionIntoGameOver(){
 function initializePower(){
     gameState.powerRemaining = 99;
     gameState.powerUsage = 1;
-    elements.gameUsageBars.src = assets.usageBars[1]
+    
+    updatePowerUsage();
+    updatePowerRemaining();
 };
 
 function updatePowerUsage(){

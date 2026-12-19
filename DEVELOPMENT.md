@@ -153,6 +153,7 @@ I am a Software Engineering and Data Science Mathematics student at IUP, and I a
 - Added the power remaining percentage as a html div, and formatted it to its proper position
 - Added functions that decrement the power remaining percentage by an amount, and that update the display.
 - Added temporary keybind m that decrements the power by 1%
+- Now initializes the power usage to 1 and the power remaining to 99% and updates the sprites upon loading a new game.
 
 
 ## **Problems and Solutions**
