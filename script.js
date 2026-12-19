@@ -134,6 +134,7 @@ const elements = {
     gameTimeText:               document.getElementById("game-time-text"),
     gameNightText:              document.getElementById("game-night-text"),
     gameUsageBars:              document.getElementById("game-usage-bars"),
+    gamePowerRemaining:         document.getElementById("game-power-remaining"),
     
 
 
@@ -589,7 +590,7 @@ function advanceHour(){
 
 function startGameClock(){
 
-    const hourLengthInSeconds = 10;
+    const hourLengthInSeconds = 100;
 
     gameClockInterval = setInterval(advanceHour, hourLengthInSeconds * 1000);
 
@@ -716,6 +717,16 @@ function decrementPowerUsage(){
     gameState.powerUsage--;
     updatePowerUsage();
 }
+
+function updatePowerRemaining(){
+    elements.gamePowerRemaining.textContent = `${gameState.powerRemaining}%`
+};
+
+function decrementPowerRemaining(amount){
+    gameState.powerRemaining -= amount;
+    updatePowerRemaining();
+};
+
 
 
 
@@ -1135,6 +1146,40 @@ function initializeCamera(){
     setCameraBackground(gameState.currentCamera);
 };
 
+
+//  ====================================================================================
+//* ANIMATRONICS
+//  ====================================================================================
+
+
+
+function playJumpscare(animatronic){
+
+    elements.jumpscareImage.src = assets.animatronicJumpscares[animatronic]
+
+    elements.jumpscareImage.style.opacity = 1;
+
+    if(animatronic == "freddy"){
+        elements.jumpscareImage.style.animation = "freddyJumpscareZoom 0.4s forwards";
+    }
+
+    else if(animatronic == "chica"){
+        elements.jumpscareImage.style.animation = "chicaJumpscareZoom 0.4s forwards";
+
+    }
+
+    else if(animatronic == "bonnie"){
+        elements.jumpscareImage.style.animation = "bonnieJumpscareZoom 0.4s forwards";
+        
+    }
+
+}
+
+function hideJumpscare(){
+
+    elements.jumpscareImage.style.opacity = 0;
+}
+
 //  ====================================================================================
 //* DEBUGGING / TEMPORARY FUNCTIONS
 //  ====================================================================================
@@ -1155,6 +1200,10 @@ function handleKeyboardInput(event){
 
     else if (event.key.toLowerCase() == "k"){
         killPlayer();
+    }
+
+    else if (event.key.toLowerCase() == "m"){
+        decrementPowerRemaining(1);
     }
 
     else if (event.key.toLowerCase() == "r"){
@@ -1224,36 +1273,3 @@ function chooseRandomAnimatronicJumpscare(){
     return randAnimatronic
 }
 
-
-//  ====================================================================================
-//* ANIMATRONICS
-//  ====================================================================================
-
-
-
-function playJumpscare(animatronic){
-
-    elements.jumpscareImage.src = assets.animatronicJumpscares[animatronic]
-
-    elements.jumpscareImage.style.opacity = 1;
-
-    if(animatronic == "freddy"){
-        elements.jumpscareImage.style.animation = "freddyJumpscareZoom 0.4s forwards";
-    }
-
-    else if(animatronic == "chica"){
-        elements.jumpscareImage.style.animation = "chicaJumpscareZoom 0.4s forwards";
-
-    }
-
-    else if(animatronic == "bonnie"){
-        elements.jumpscareImage.style.animation = "bonnieJumpscareZoom 0.4s forwards";
-        
-    }
-
-}
-
-function hideJumpscare(){
-
-    elements.jumpscareImage.style.opacity = 0;
-}

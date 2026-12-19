@@ -150,7 +150,9 @@ I am a Software Engineering and Data Science Mathematics student at IUP, and I a
 - Added a small delay for turning the door lights off when the monitor flips up
 - Added `powerUsage` and `powerRemaining` gameState variables.
 - Added functionality that increases and decreases `powerUsage` depending on if a light turns on/off, if a door opens/closes, and if the monitor does up/down. This also updates the usage bars sprite on screen
-
+- Added the power remaining percentage as a html div, and formatted it to its proper position
+- Added functions that decrement the power remaining percentage by an amount, and that update the display.
+- Added temporary keybind m that decrements the power by 1%
 
 
 ## **Problems and Solutions**

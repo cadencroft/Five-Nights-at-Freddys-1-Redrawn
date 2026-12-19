@@ -506,6 +506,23 @@ body {
 
 }
 
+#game-power-remaining {
+    
+    position: absolute;
+    left: 232px;
+    bottom: 70px;
+
+    transform-origin: bottom left;
+
+    pointer-events: none;
+
+    color: white;
+    font-size: 41px;
+    font-family: "Georgia";
+
+
+}
+
 /* 
   ====================================================================================
 * Doors
