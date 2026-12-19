@@ -109,6 +109,8 @@ const gameState = {
 
 const gameConfiguration = {
 
+    hourLengthInSeconds:            60,
+
     // Usage 1 drains 0.1% per second, Usage 2 drains 0.2% per second, etc.
     powerDrainRatesPerSecond: {
         1: 0.1,
@@ -605,9 +607,7 @@ function advanceHour(){
 
 function startGameClock(){
 
-    const hourLengthInSeconds = 10;
-
-    gameClockInterval = setInterval(advanceHour, hourLengthInSeconds * 1000);
+    gameClockInterval = setInterval(advanceHour, gameConfiguration.hourLengthInSeconds * 1000);
 
     gameState.gameRunning = true;
 
