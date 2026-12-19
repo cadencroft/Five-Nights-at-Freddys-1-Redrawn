@@ -85,7 +85,7 @@ const gameState = {
     gameRunning:                    false,          // true | false
 
     powerUsage:                     1,              // 1 | 2 | 3 | 4
-    powerRemaining:                 99,             // 99 | 98 | ... | 2 | 1 | 0
+    powerRemaining:                 99.9,             // 99.9 | 98 | ... | 2 | 1 | 0
 
     leftDoorState:                  "open",         // open | closed
     rightDoorState:                 "open",         // open | closed
@@ -665,7 +665,7 @@ function gameLoop(currentFrameTime){
 
 function checkPowerDepleted(){
 
-    if (gameState.powerRemaining <= 0){
+    if (gameState.powerRemaining == 0){
         return true;
     }
 
@@ -741,7 +741,7 @@ function transitionIntoGameOver(){
 //  ====================================================================================
 
 function initializePower(){
-    gameState.powerRemaining = 99;
+    gameState.powerRemaining = 99.9;
     gameState.powerUsage = 1;
     
     updatePowerUsage();
@@ -764,11 +764,13 @@ function decrementPowerUsage(){
 }
 
 function updatePowerRemaining(){
-    elements.gamePowerRemaining.textContent = `${Math.ceil(gameState.powerRemaining)}%`
+    elements.gamePowerRemaining.textContent = `${Math.floor(gameState.powerRemaining)}%`
 };
 
 function decrementPowerRemaining(amount){
-    gameState.powerRemaining -= amount;
+
+    gameState.powerRemaining = Math.max(0, gameState.powerRemaining - amount);
+
     updatePowerRemaining();
 };
 

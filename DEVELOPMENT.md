@@ -158,6 +158,8 @@ I am a Software Engineering and Data Science Mathematics student at IUP, and I a
 - Added a dictionary `gameConfiguration` that holds `powerDrainRatePerSecond` which specifies how quickly the power drains at each usage level.
 - Added feature that calls `killPlayer` when power reaches 0. Will be replaced with a freddy scene in the future.
 - Added `hourLengthInSeconds` to `gameConfiguration`
+- Set default power percentage to 99.9, and the display uses floor so it shows 99. When it gets to under one, it shows 0 for a little bit before the jumpscare.
+- Set a safety net so the percentage can never go below 0
 
 
 
