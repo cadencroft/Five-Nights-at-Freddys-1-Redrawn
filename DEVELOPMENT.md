@@ -164,7 +164,8 @@ I am a Software Engineering and Data Science Mathematics student at IUP, and I a
 ### 12/20/26
 - Added the name of the room corresponding to the currently selected camera above the monitor button.
 - Added the YOU text to the camera map, and also the blinking white square to indicate the players position.
-- Added the dictionary `animatronicMovements` that stores each room that each animatronic can be at along with their corresponding valid moves.
+- Created dictionary `animatronicMovements` that stores each room that each animatronic can be at along with their corresponding valid moves.
+- Added sub-dicitonary `animatronics` to `gameState` that holds the state of each animatronic.
 
 
 ## **Problems and Solutions**

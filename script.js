@@ -104,7 +104,34 @@ const gameState = {
     currentCamera:                  "1a",            // 1a | 1b | 1c | 2a | 2b | 3 | 4a | 4b | 5 | 6 | 7
 
     // Variables for the game clock
-    lastFrameTime:                  0
+    lastFrameTime:                  0,
+
+    // Inner dictionary that holds all the animatronic info
+    animatronics: {
+        bonnie: {
+            location: "1a",
+            aiLevel: 1,
+            isMoving: false
+        },
+
+        chica: {
+            location: "1a",
+            aiLevel: 1,
+            isMoving: false
+        },
+
+        freddy: {
+            location: "1a",
+            aiLevel: 1,
+            isMoving: false
+        },
+
+        foxy: {
+            location: "1c",
+            aiLevel: 1,
+            isMoving: false
+        }
+    }
 }
 
 const gameConfiguration = {
