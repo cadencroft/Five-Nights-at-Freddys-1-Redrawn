@@ -166,6 +166,9 @@ I am a Software Engineering and Data Science Mathematics student at IUP, and I a
 - Added the YOU text to the camera map, and also the blinking white square to indicate the players position.
 - Created dictionary `animatronicMovements` that stores each room that each animatronic can be at along with their corresponding valid moves.
 - Added sub-dicitonary `animatronics` to `gameState` that holds the state of each animatronic.
+- Added temporary bonnie, chica, and freddy head sprites to the camera UI that shows their current location. 
+- Added functionality that makes the animatronic sprites appear on the camera only if their location in `gameState` matches the current camera selected. The function `displayPresentAnimatronicsOnCamera` will show an animatronic if its current location matches the current camera, and hides it if not. This is called when the monitor flips up, and also when the camera gets changed. The function `hideAnimatronicsOnCamera` hides all animatronics.
+- Initializes bonnie, chica, and freddy's location to camera 1a
 
 
 ## **Problems and Solutions**

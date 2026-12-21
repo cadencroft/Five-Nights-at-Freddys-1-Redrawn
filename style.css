@@ -813,6 +813,38 @@ body {
 }
 
 
+
+#camera-bonnie{
+    left: 120px;
+    top:  300px;
+
+    transform: scale(2);
+    opacity: 0;
+
+    z-index: 138;
+}
+
+#camera-chica{
+    left: 250px;
+    top:  340px;
+
+    transform: scale(2);
+    opacity: 0;
+
+    z-index: 138;
+}
+
+#camera-freddy{
+    left: 400px;
+    top:  333px;
+
+    transform: scale(2.5);
+    opacity: 0;
+
+    z-index: 138;
+}
+
+
 /* ====================================================================================
 * ANIMATRONIC JUMPSCARES
 ==================================================================================== */

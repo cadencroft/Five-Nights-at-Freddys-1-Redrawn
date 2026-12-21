@@ -223,6 +223,10 @@ const elements = {
     cameraMapSmallYouText:      document.getElementById("camera-map-small-you-text"),
     cameraMapBigYouText:        document.getElementById("camera-map-big-you-text"),
 
+    cameraBonnie:               document.getElementById("camera-bonnie"),
+    cameraChica:               document.getElementById("camera-chica"),
+    cameraFreddy:               document.getElementById("camera-freddy"),
+
     nightCompleteScreen:        document.getElementById("night-complete-screen"),
     gameOverScreen:             document.getElementById("game-over-screen"),
 
@@ -598,6 +602,8 @@ function initializeNight(){
     initializeHour();
 
     initializePower();
+
+    initializeAnimatronics();
 
 };
 
@@ -1226,6 +1232,8 @@ function showCameraUI(){
     elements.cameraMapSmallYouText.style.opacity = 1;
     elements.cameraMapBigYouText.classList.add("you-text-blink");
 
+    displayPresentAnimatronicsOnCamera();
+
     
     if(gameState.mouseInMonitorButtonHitbox == "no"){
         showMonitorButton();
@@ -1244,6 +1252,10 @@ function hideCameraUI(){
     elements.roomNameText.style.opacity = 0;
     elements.cameraMapSmallYouText.style.opacity = 0;
     elements.cameraMapBigYouText.classList.remove("you-text-blink");
+
+    elements.cameraBonnie.style.opacity = 0;
+    elements.cameraChica.style.opacity = 0;
+    elements.cameraFreddy.style.opacity = 0;
 };
 
 function switchCamera(newCamera){
@@ -1263,6 +1275,8 @@ function switchCamera(newCamera){
     setCameraBackground(gameState.currentCamera);
 
     setRoomName(newCamera);
+
+    displayPresentAnimatronicsOnCamera();
 };
 
 function setCameraButton(camera, state){
@@ -1295,6 +1309,48 @@ function setRoomName(newCamera){
 };
 
 
+function displayPresentAnimatronicsOnCamera(){
+
+    if (gameState.animatronics.bonnie.location == gameState.currentCamera){
+        elements.cameraBonnie.style.opacity = 1;
+    }
+    else{
+        elements.cameraBonnie.style.opacity = 0;
+    }
+
+    if (gameState.animatronics.chica.location == gameState.currentCamera){
+        elements.cameraChica.style.opacity = 1;
+    }
+    else{
+        elements.cameraChica.style.opacity = 0;
+    }
+
+    if (gameState.animatronics.freddy.location == gameState.currentCamera){
+        elements.cameraFreddy.style.opacity = 1;
+    }
+    else{
+        elements.cameraFreddy.style.opacity = 0;
+    }
+
+};
+
+function  hideAnimatronicsOnCamera(){
+
+    if (gameState.animatronics.bonnie.location != gameState.currentCamera){
+        elements.cameraBonnie.style.opacity = 0;
+    }
+
+    if (gameState.animatronics.chica.location != gameState.currentCamera){
+        elements.cameraChica.style.opacity = 0;
+    }
+
+    if (gameState.animatronics.freddy.location != gameState.currentCamera){
+        elements.cameraFreddy.style.opacity = 0;
+    }
+
+};
+
+
 //  ====================================================================================
 //* ANIMATRONICS
 //  ====================================================================================
@@ -1322,6 +1378,16 @@ function playJumpscare(animatronic){
     }
 
 }
+
+function initializeAnimatronics(){
+
+    gameState.animatronics.bonnie.location = "1a";
+    gameState.animatronics.chica.location = "1a";
+    gameState.animatronics.freddy.location = "1a";
+    gameState.animatronics.foxy.location = "1c";
+
+};
+
 
 function hideJumpscare(){
 
