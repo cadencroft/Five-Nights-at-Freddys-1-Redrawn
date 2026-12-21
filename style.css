@@ -54,6 +54,11 @@
 {
     animation: blink 1.4s infinite;
 }
+
+.you-text-blink
+{
+    animation: blink 2.5s infinite;
+}
 @keyframes blink {
     0%, 50% {
         opacity: 1;
@@ -796,6 +801,14 @@ body {
     z-index: 139;
 
     pointer-events: none;
+    opacity: 0;
+}
+
+#camera-map-small-you-text{
+    opacity: 0;
+}
+
+#camera-map-big-you-text{
     opacity: 0;
 }
 

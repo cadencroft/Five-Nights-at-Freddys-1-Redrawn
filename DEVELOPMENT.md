@@ -163,6 +163,7 @@ I am a Software Engineering and Data Science Mathematics student at IUP, and I a
 
 ### 12/20/26
 - Added the name of the room corresponding to the currently selected camera above the monitor button.
+- Added the YOU text to the camera map, and also the blinking white square
 
 
 

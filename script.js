@@ -193,6 +193,8 @@ const elements = {
     cam7Button:                 document.getElementById("cam-7-button"),
     cameraBackground:           document.getElementById("camera-background"),
     roomNameText:               document.getElementById("room-name-text"),
+    cameraMapSmallYouText:      document.getElementById("camera-map-small-you-text"),
+    cameraMapBigYouText:        document.getElementById("camera-map-big-you-text"),
 
     nightCompleteScreen:        document.getElementById("night-complete-screen"),
     gameOverScreen:             document.getElementById("game-over-screen"),
@@ -1158,6 +1160,8 @@ function showCameraUI(){
     elements.cameraButtonsDiv.style.opacity = 1;
     elements.cameraBackground.style.opacity = 0.4;  
     elements.roomNameText.style.opacity = 1;
+    elements.cameraMapSmallYouText.style.opacity = 1;
+    elements.cameraMapBigYouText.classList.add("you-text-blink");
 
     
     if(gameState.mouseInMonitorButtonHitbox == "no"){
@@ -1175,6 +1179,8 @@ function hideCameraUI(){
     elements.cameraButtonsDiv.style.opacity = 0;
     elements.cameraBackground.style.opacity = 0;
     elements.roomNameText.style.opacity = 0;
+    elements.cameraMapSmallYouText.style.opacity = 0;
+    elements.cameraMapBigYouText.classList.remove("you-text-blink");
 };
 
 function switchCamera(newCamera){
