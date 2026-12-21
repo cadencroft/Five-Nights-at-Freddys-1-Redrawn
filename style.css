@@ -19,6 +19,7 @@
             134 recording-light
             135 camera-map
             137 camera-buttons-div
+            139 room-name-text
     150 monitor-button
     160 monitor-button-hitbox
 
@@ -779,6 +780,23 @@ body {
 #cam-7-button{
     left: 1190px;
     top: 302px;
+}
+
+#room-name-text{
+    position: absolute;
+    top: 604px;
+
+    color: white;
+    font-size: 35px;
+    font-family: Verdana;
+
+    text-align: center;
+    width: 100%;
+
+    z-index: 139;
+
+    pointer-events: none;
+    opacity: 0;
 }
 
 

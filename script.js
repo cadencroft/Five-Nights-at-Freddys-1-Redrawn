@@ -192,6 +192,7 @@ const elements = {
     cam6Button:                 document.getElementById("cam-6-button"),
     cam7Button:                 document.getElementById("cam-7-button"),
     cameraBackground:           document.getElementById("camera-background"),
+    roomNameText:               document.getElementById("room-name-text"),
 
     nightCompleteScreen:        document.getElementById("night-complete-screen"),
     gameOverScreen:             document.getElementById("game-over-screen"),
@@ -220,6 +221,19 @@ const nightButtons = {
     5:                      elements.nightSelectNight5Text,
 }
 
+const cameraRoomNames = {
+    "1a":                   "Show Stage",
+    "1b":                   "Dining Area",
+    "1c":                   "Pirate Cove",
+    "2a":                   "West Hall",
+    "2b":                   "West Hall Corner",
+    "3":                    "Supply Closet",
+    "4a":                   "East Hall",
+    "4b":                   "East Hall Corner",
+    "5":                    "Backstage",
+    "6":                    "Kitchen",
+    "7":                    "Restrooms"
+}
 
 
 
@@ -1143,6 +1157,8 @@ function showCameraUI(){
     elements.recordingLight.classList.add("recording-blink");
     elements.cameraButtonsDiv.style.opacity = 1;
     elements.cameraBackground.style.opacity = 0.4;  
+    elements.roomNameText.style.opacity = 1;
+
     
     if(gameState.mouseInMonitorButtonHitbox == "no"){
         showMonitorButton();
@@ -1158,6 +1174,7 @@ function hideCameraUI(){
     elements.recordingLight.classList.remove("recording-blink");
     elements.cameraButtonsDiv.style.opacity = 0;
     elements.cameraBackground.style.opacity = 0;
+    elements.roomNameText.style.opacity = 0;
 };
 
 function switchCamera(newCamera){
@@ -1175,6 +1192,8 @@ function switchCamera(newCamera){
 
     //Change to new camera's image
     setCameraBackground(gameState.currentCamera);
+
+    setRoomName(newCamera);
 };
 
 function setCameraButton(camera, state){
@@ -1199,6 +1218,11 @@ function initializeCamera(){
     setCameraButton(gameState.currentCamera, "on");
 
     setCameraBackground(gameState.currentCamera);
+};
+
+function setRoomName(newCamera){
+    elements.roomNameText.textContent = cameraRoomNames[newCamera]
+
 };
 
 
