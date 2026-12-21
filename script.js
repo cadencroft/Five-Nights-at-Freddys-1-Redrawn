@@ -237,6 +237,42 @@ const cameraRoomNames = {
     "7":                    "Restrooms"
 }
 
+// This dictionary holds each animatronic location and the valid moves from said position
+const animatronicMovements = {
+    bonnie: {
+        "1a":           ["1b", "5"],
+        "1b":           ["2a", "5"],
+        "2a":           ["2b", "3"],
+        "2b":           ["3", "leftDoor"],
+        "3":            ["2a", "leftDoor"],
+        "5":            ["1b", "2a"],
+        "leftDoor":     ["1b", "office"]
+    },
+    chica: {
+        "1a":           ["1b"],
+        "1b":           ["6","7"],
+        "4a":           ["1b", "4b"],
+        "4b":           ["4a", "rightDoor"],
+        "6":            ["4a", "7"],
+        "7":            ["4a", "6"],
+        "rightDoor":    ["1b", "4a", "office"]
+    },
+
+    freddy: {
+        "1a":           ["1b"],
+        "1b":           ["7"],
+        "7":            ["6"],
+        "6":            ["4a"],
+        "4a":           ["4b"],
+        "4b":           ["4a", "office"]
+    },
+    foxy: {
+        "1c":           ["2a"],
+        "2a":           ["leftDoor"],
+        "leftDoor":     ["office"]
+    }
+}
+
 
 
 //  ====================================================================================
