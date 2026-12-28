@@ -806,13 +806,11 @@ function incrementHighestNightReached(){
 
 };
 
-function killPlayer(){
+function killPlayer(animatronic){
 
     stopGameClock();
 
-    const randAnimatronic = chooseRandomAnimatronicJumpscare();
-
-    playJumpscare(randAnimatronic)
+    playJumpscare(animatronic)
 
     setTimeout(() => hideJumpscare(), 1000);
     setTimeout(() => transitionIntoGameOver(), 1000);
@@ -1092,6 +1090,17 @@ function toggleMonitor(){
         
         flipMonitorDown();
         decrementPowerUsage();
+        
+        //sets animatronic equal to the animatronic in the office, or null if none are in the office
+        const animatronic = checkAnimatronicsInOffice();
+
+        if (animatronic != null){
+            killPlayer(animatronic);
+        }
+
+
+
+
     }
 };
 
@@ -1450,6 +1459,19 @@ function getAnimatronicPossibleMoveLocation(animatronic){
 };
 
 
+function checkAnimatronicsInOffice(){
+
+    for (const animatronic in gameState.animatronics){
+
+        if (gameState.animatronics[animatronic].location == "office"){
+            return animatronic;
+        }
+
+    }
+
+    return null;
+
+};
 
 
 

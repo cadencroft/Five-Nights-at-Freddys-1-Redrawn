@@ -173,7 +173,8 @@ I am a Software Engineering and Data Science Mathematics student at IUP, and I a
 ### 12/28/26
 - Added `moveAnimatronic` function to move a specified animatronic to a specified locaiton
 - Created temporary system for developing Bonnie's movement. The gameloop calls `checkAnimatronicMovement` which is the function in charge of all animatronic logic. Every 10 seconds (this is a temp value) when Bonnie's `movementTimer` reaches 10 (which increases using the delta time system), it gets Bonnie's possible valid moves and randomly selects one of them and moves bonnie to that location. Eventually, probabilities will be added.
-
+- Added functionality that detects if any animatronic is in the office, and if so kills the player with that animatronics jumpscare when the monitor is flipped down. When `toggleMonitor` is called and the monitor is flipping down, it will check if any animatronics are in the office. If so, `killPlayer(animatronic)` is called which jumpscares the player and ends the game. 
+- The funciton `killPlayer` was changed and no longer selects a random animatronic to kill the player. Instead, it is given the animatronic and plays its jumpscare.
 
 
 
