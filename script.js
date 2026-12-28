@@ -111,7 +111,8 @@ const gameState = {
         bonnie: {
             location: "1a",
             aiLevel: 1,
-            isMoving: false
+            isMoving: false,
+            movementTimer: 0
         },
 
         chica: {
@@ -739,6 +740,16 @@ function gameLoop(currentFrameTime){
     if(checkPowerDepleted()){
         killPlayer();
     };
+
+
+
+
+    gameState.animatronics.bonnie.movementTimer += deltaTimeInSeconds;
+
+    checkAnimatronicsMovement();
+
+
+
 
 
     // TODO All animatronic logic goes here
@@ -1393,6 +1404,59 @@ function hideJumpscare(){
 
     elements.jumpscareImage.style.opacity = 0;
 }
+
+function moveAnimatronic(animatronic, location){
+
+    gameState.animatronics[animatronic].location = location;
+
+};
+
+function checkAnimatronicsMovement(){
+
+    // TODO Temp code to get animatronic logic started.
+    // Bonnie will move with 100% successrate to a new camera every 10 seconds
+    if (gameState.animatronics.bonnie.movementTimer >= 10){
+
+        const validMoveLocations = getAnimatronicPossibleMoveLocation("bonnie");
+
+        // Randomly choses a possibleLocation with equal probability
+        const randomIndex = Math.floor(Math.random() * validMoveLocations.length);
+
+        const newLocation = validMoveLocations[randomIndex];
+
+
+        console.log("ValidMoveLocations:", validMoveLocations);
+        console.log("randomIndex:", randomIndex);
+        console.log("newLocation", newLocation);
+
+        moveAnimatronic("bonnie", newLocation);
+        displayPresentAnimatronicsOnCamera();
+
+        gameState.animatronics.bonnie.movementTimer = 0;
+
+    }
+
+
+};
+
+
+function getAnimatronicPossibleMoveLocation(animatronic){
+
+    const currentLocation = gameState.animatronics[animatronic].location;
+
+    const validMoves = animatronicMovements[animatronic][currentLocation];
+
+    return validMoves
+};
+
+
+
+
+
+
+
+
+
 
 //  ====================================================================================
 //* DEBUGGING / TEMPORARY FUNCTIONS

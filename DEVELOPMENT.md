@@ -170,6 +170,12 @@ I am a Software Engineering and Data Science Mathematics student at IUP, and I a
 - Added functionality that makes the animatronic sprites appear on the camera only if their location in `gameState` matches the current camera selected. The function `displayPresentAnimatronicsOnCamera` will show an animatronic if its current location matches the current camera, and hides it if not. This is called when the monitor flips up, and also when the camera gets changed. The function `hideAnimatronicsOnCamera` hides all animatronics.
 - Initializes bonnie, chica, and freddy's location to camera 1a
 
+### 12/28/26
+- Added `moveAnimatronic` function to move a specified animatronic to a specified locaiton
+- Created temporary system for developing Bonnie's movement. The gameloop calls `checkAnimatronicMovement` which is the function in charge of all animatronic logic. Every 10 seconds (this is a temp value) when Bonnie's `movementTimer` reaches 10 (which increases using the delta time system), it gets Bonnie's possible valid moves and randomly selects one of them and moves bonnie to that location. Eventually, probabilities will be added.
+
+
+
 
 ## **Problems and Solutions**
 
