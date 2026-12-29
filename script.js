@@ -1431,6 +1431,8 @@ function checkAnimatronicsMovement(){
     // Bonnie will move with 100% successrate to a new camera every 10 seconds
     if (gameState.animatronics.bonnie.movementTimer >= 10){
 
+        const previousLocation = gameState.animatronics.bonnie.location;
+
         const validMoveLocations = getAnimatronicPossibleMoveLocation("bonnie");
 
         // Randomly choses a possibleLocation with equal probability
@@ -1439,12 +1441,24 @@ function checkAnimatronicsMovement(){
         const newLocation = validMoveLocations[randomIndex];
 
 
-        console.log("ValidMoveLocations:", validMoveLocations);
-        console.log("randomIndex:", randomIndex);
-        console.log("newLocation", newLocation);
+        // console.log("ValidMoveLocations:", validMoveLocations);
+        // console.log("randomIndex:", randomIndex);
+        // console.log("newLocation", newLocation);
 
         moveAnimatronic("bonnie", newLocation);
-        displayPresentAnimatronicsOnCamera();
+
+        if (previousLocation == "leftDoor" && newLocation != "leftDoor"){
+
+            if (gameState.leftLightState == "on"){
+                turnLightOff("left");
+                decrementPowerUsage();
+            }
+        }
+
+        if (gameState.monitorStatus == "up"){
+            displayPresentAnimatronicsOnCamera();
+        }
+
 
         gameState.animatronics.bonnie.movementTimer = 0;
 
