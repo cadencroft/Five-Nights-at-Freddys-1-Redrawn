@@ -110,26 +110,26 @@ const gameState = {
     animatronics: {
         bonnie: {
             location: "1a",
-            aiLevel: 1,
+            aiLevel: 0,
             isMoving: false,
             movementTimer: 0
         },
 
         chica: {
             location: "1a",
-            aiLevel: 1,
-            isMoving: false
-        },
-
-        freddy: {
-            location: "1a",
-            aiLevel: 1,
+            aiLevel: 0,
             isMoving: false
         },
 
         foxy: {
             location: "1c",
-            aiLevel: 1,
+            aiLevel: 0,
+            isMoving: false
+        },
+
+        freddy: {
+            location: "1a",
+            aiLevel: 0,
             isMoving: false
         }
     }
@@ -149,38 +149,42 @@ const gameConfiguration = {
 
     animatronicAILevels : {
         1: {
-            bonnie:  0,
-            chica:   0,
-            freddy:  0,
-            foxy:    0
+            bonnie:  1,
+            chica:   1,
+            foxy:    0,
+            freddy:  0
+            
         },
 
         2: {
             bonnie:  3,
             chica:   1,
-            freddy:  0,
-            foxy:    1
+            foxy:    1,
+            freddy:  0
         },
 
         3: {
             bonnie:  0,
             chica:   5,
-            freddy:  1,
-            foxy:    2
+            foxy:    2,
+            freddy:  1
+            
         },
 
         4: {
             bonnie:  2,
             chica:   4,
-            freddy:  1,
-            foxy:    6
+            foxy:    6,
+            freddy:  1
+            
         },
 
         5: {
             bonnie:  5,
             chica:   7,
-            freddy:  3,
-            foxy:    5
+            foxy:    5,
+            freddy:  3
+            
         },
     }
 }
@@ -327,6 +331,12 @@ const animatronicMovements = {
         "rightDoor":    ["1b", "4a", "office"]
     },
 
+    foxy: {
+        "1c":           ["2a"],
+        "2a":           ["leftDoor"],
+        "leftDoor":     ["office"]
+    },
+
     freddy: {
         "1a":           ["1b"],
         "1b":           ["7"],
@@ -334,12 +344,8 @@ const animatronicMovements = {
         "6":            ["4a"],
         "4a":           ["4b"],
         "4b":           ["4a", "office"]
-    },
-    foxy: {
-        "1c":           ["2a"],
-        "2a":           ["leftDoor"],
-        "leftDoor":     ["office"]
     }
+    
 }
 
 
@@ -1450,6 +1456,11 @@ function initializeAnimatronics(){
 
     gameState.animatronics.bonnie.movementTimer = 0;
 
+    gameState.animatronics.bonnie.aiLevel = gameConfiguration.animatronicAILevels[gameState.currentNight].bonnie;
+    gameState.animatronics.chica.aiLevel = gameConfiguration.animatronicAILevels[gameState.currentNight].chica;
+    gameState.animatronics.foxy.aiLevel = gameConfiguration.animatronicAILevels[gameState.currentNight].foxy;
+    gameState.animatronics.freddy.aiLevel = gameConfiguration.animatronicAILevels[gameState.currentNight].freddy;
+
 };
 
 
@@ -1465,44 +1476,62 @@ function moveAnimatronic(animatronic, location){
 };
 
 function checkAnimatronicsMovement(){
+    
+    handleBonnieLogic();
 
-    // TODO Temp code to get animatronic logic started.
-    // Bonnie will move with 100% successrate to a new camera every 10 seconds
-    if (gameState.animatronics.bonnie.movementTimer >= 10){
-
-        const previousLocation = gameState.animatronics.bonnie.location;
-
-        const validMoveLocations = getAnimatronicPossibleMoveLocation("bonnie");
-
-        // Randomly choses a possibleLocation with equal probability
-        const randomIndex = Math.floor(Math.random() * validMoveLocations.length);
-
-        const newLocation = validMoveLocations[randomIndex];
+};
 
 
-        // console.log("ValidMoveLocations:", validMoveLocations);
-        // console.log("randomIndex:", randomIndex);
-        // console.log("newLocation", newLocation);
+function handleBonnieLogic (){
 
-        moveAnimatronic("bonnie", newLocation);
+    const numSecondsForAMovementChance = 5;
 
-        if (previousLocation == "leftDoor" && newLocation != "leftDoor"){
+    //Bonnie only can move if it has been x amount of seconds
+    if (gameState.animatronics.bonnie.movementTimer >= numSecondsForAMovementChance){
 
-            if (gameState.leftLightState == "on"){
-                turnLightOff("left");
-                decrementPowerUsage();
+        const randNum1to20 = Math.floor(Math.random() * 20);
+
+        console.log(randNum1to20);
+
+        // Successful roll, so animatronic will move
+        if (randNum1to20 <= gameState.animatronics.bonnie.aiLevel){
+
+            const previousLocation = gameState.animatronics.bonnie.location;
+
+            const validMoveLocations = getAnimatronicPossibleMoveLocation("bonnie");
+
+            // Randomly choses a possibleLocation with equal probability
+            const randomIndex = Math.floor(Math.random() * validMoveLocations.length);
+
+            const newLocation = validMoveLocations[randomIndex];
+
+            console.log("ValidMoveLocations:", validMoveLocations);
+            console.log("randomIndex:", randomIndex);
+            console.log("newLocation", newLocation);
+
+            moveAnimatronic("bonnie", newLocation);
+
+            if (previousLocation == "leftDoor" && newLocation != "leftDoor"){
+
+                if (gameState.leftLightState == "on"){
+                    turnLightOff("left");
+                    decrementPowerUsage();
+                }
             }
+
+            if (gameState.monitorStatus == "up"){
+                displayPresentAnimatronicsOnCamera();
+            }
+
         }
 
-        if (gameState.monitorStatus == "up"){
-            displayPresentAnimatronicsOnCamera();
+        else{
+            console.log("Bonnie movement failed");
         }
-
 
         gameState.animatronics.bonnie.movementTimer = 0;
 
-    }
-
+    };
 
 };
 

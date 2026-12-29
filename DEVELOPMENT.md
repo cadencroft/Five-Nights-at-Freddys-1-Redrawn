@@ -182,7 +182,10 @@ I am a Software Engineering and Data Science Mathematics student at IUP, and I a
 - If Bonnie's location is leftDoor, his sprite appears at the left door and left window when the light turns on.
 - Added functionality that if Bonnie is at the left door and moves away and if the player has the left light turned on, it gets force turned off to show that Bonnie moved
 - Added dictionary that holds the animatronic AI levels for each night
-
+- Reordered some elements in the file to always have the animatronics logically in the order of Bonnie, Chica, Foxy, Freddy, due to abc order
+- Initializes all animatronic AI at the start of each night to the respective night that was selected.
+- Refactored `checkAnimatronicsMovements` to split up all animatronic logic into separate functions. Function `handleBonnieLogic` will handle all Bonnie logic.
+- Changed Bonnie's logic to now take into account his AI level. Once his movement timer threshold is reached, a random number 1-20 will be generated, and if this number is less than his AI level, he will randomly move to a valid location.
 
 
 ## **Problems and Solutions**
