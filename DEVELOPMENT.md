@@ -187,6 +187,7 @@ I am a Software Engineering and Data Science Mathematics student at IUP, and I a
 - Refactored `checkAnimatronicsMovements` to split up all animatronic logic into separate functions. Function `handleBonnieLogic` will handle all Bonnie logic.
 - Changed Bonnie's logic to now take into account his AI level. Once his movement timer threshold is reached, a random number 1-20 will be generated, and if this number is less than his AI level, he will randomly move to a valid location.
 - Added function `updateAnimatronicAILevelsDueToAdvanceHour` that increases animatronic AI levels when the hour advances for certain hours. At 2am, Bonnie's AI level increases by 1. At 3am, Bonnie, Chica, Foxy's AI level increases by 1. At 4am, Bonnie, Chica, Foxy's AI level increases by 1. This function is called within `advanceHour`
+- Separated Bonnie's logic for when he is at any location except the left door/office. When Bonnie is at any other location, if he has a successful movement, he will randomly go to a valid location. If Bonnie is at the left door and if the left door is open, he will ALWAYS go into the office at the next successful movement opportunity. If Bonnie is at the leftDoor and the left door is closed, he will ALWAYS go back to 1b at the next successful movement opportunity.
 
 
 ## **Problems and Solutions**

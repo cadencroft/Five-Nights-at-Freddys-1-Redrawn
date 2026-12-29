@@ -1482,6 +1482,8 @@ function checkAnimatronicsMovement(){
     
     handleBonnieLogic();
 
+    //TODO Add other animatronics here
+
 };
 
 
@@ -1492,42 +1494,76 @@ function handleBonnieLogic (){
     //Bonnie only can move if it has been x amount of seconds
     if (gameState.animatronics.bonnie.movementTimer >= numSecondsForAMovementChance){
 
-        const randNum1to20 = Math.floor(Math.random() * 20);
+        const randNum1to20 = Math.floor(Math.random() * 20) + 1;
 
         console.log(randNum1to20);
 
         // Successful roll, so animatronic will move
         if (randNum1to20 <= gameState.animatronics.bonnie.aiLevel){
 
-            const previousLocation = gameState.animatronics.bonnie.location;
 
-            const validMoveLocations = getAnimatronicPossibleMoveLocation("bonnie");
+            // Handles logic for every location that isnt the leftDoor and office
+            if (gameState.animatronics.bonnie.location != "leftDoor" && gameState.animatronics.bonnie.location != "office"){
 
-            // Randomly choses a possibleLocation with equal probability
-            const randomIndex = Math.floor(Math.random() * validMoveLocations.length);
+                // const previousLocation = gameState.animatronics.bonnie.location;
 
-            const newLocation = validMoveLocations[randomIndex];
+                const validMoveLocations = getAnimatronicPossibleMoveLocation("bonnie");
 
-            console.log("ValidMoveLocations:", validMoveLocations);
-            console.log("randomIndex:", randomIndex);
-            console.log("newLocation", newLocation);
+                // Randomly choses a possibleLocation with equal probability
+                const randomIndex = Math.floor(Math.random() * validMoveLocations.length);
 
-            moveAnimatronic("bonnie", newLocation);
+                const newLocation = validMoveLocations[randomIndex];
 
-            if (previousLocation == "leftDoor" && newLocation != "leftDoor"){
+                console.log("ValidMoveLocations:", validMoveLocations);
+                console.log("randomIndex:", randomIndex);
+                console.log("newLocation", newLocation);
 
-                if (gameState.leftLightState == "on"){
+                moveAnimatronic("bonnie", newLocation);
+
+
+                if (newLocation == "leftDoor" && gameState.leftLightState == "on"){
                     turnLightOff("left");
                     decrementPowerUsage();
                 }
             }
 
+            //Handles logic when Bonnie is a the leftDoor before the movement
+            else if (gameState.animatronics.bonnie.location == "leftDoor"){
+
+                // Bonnie must move into the office if door is up, else he will move to 1b
+                if (gameState.leftDoorState == "open"){
+                    moveAnimatronic("bonnie", "office");
+
+                    console.log("Moved to office");
+                }
+                else{
+                    moveAnimatronic("bonnie","1b");
+
+                    console.log("Moved to 1b");
+                }
+
+
+                // If the left light is on, it must be forced off no matter where he moves
+                if (gameState.leftLightState == "on"){
+                        turnLightOff("left");
+                        decrementPowerUsage();
+                }
+            }
+
+            //TODO Add logic for when Bonnie reaches the office
+
+
+
+
+
             if (gameState.monitorStatus == "up"){
                 displayPresentAnimatronicsOnCamera();
             }
-
         }
 
+
+
+        
         else{
             console.log("Bonnie movement failed");
         }
