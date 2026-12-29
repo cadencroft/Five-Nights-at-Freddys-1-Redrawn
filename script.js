@@ -1013,12 +1013,11 @@ function turnLightOff(side){
 
         elements.leftDoorwayLight.style.opacity = 0;
         elements.leftWindowLight.style.opacity = 0;
-
-        // TODO This statment is for the Bonnie test, it can be removed eventually
-        elements.leftDoorwayBonnie.style.opacity = 0;   //REMOVE LATER
-        elements.leftWindowBonnie.style.opacity = 0;    //REMOVE LATER
+        elements.leftDoorwayBonnie.style.opacity = 0;   
+        elements.leftWindowBonnie.style.opacity = 0;    
     }
     else{
+
         elements.rightLightButton.src = assets.rightLightButton.off;
         gameState.rightLightState = "off";
 
@@ -1036,16 +1035,18 @@ function turnLightOn(side){
         elements.leftLightButton.src = assets.leftLightButton.on;
         gameState.leftLightState = "on";
 
-        //TODO This if statment is for the Bonnie test, it can be removed eventually
-        if (gameState.testBonnieAppearance == "off") {
+        
+        if (gameState.animatronics.bonnie.location == "leftDoor") {
+            elements.leftDoorwayBonnie.style.opacity = 1;
+            elements.leftWindowBonnie.style.opacity = 1;
+        }
+        else {
             elements.leftDoorwayLight.style.opacity = 1;
             elements.leftWindowLight.style.opacity = 1;
         }
-        else {
-            elements.leftDoorwayBonnie.style.opacity = 1;   //TODO REMOVE LATER
-            elements.leftWindowBonnie.style.opacity = 1;    //TODO REMOVE LATER
-        }
     }
+
+
     else{
         elements.rightLightButton.src = assets.rightLightButton.on;
         gameState.rightLightState = "on";
@@ -1331,6 +1332,10 @@ function setRoomName(newCamera){
 
 function displayPresentAnimatronicsOnCamera(){
 
+    //The animatronics on the camera does not update if the monitor is down
+    if (gameState.monitorStatus == "down") return;
+
+
     if (gameState.animatronics.bonnie.location == gameState.currentCamera){
         elements.cameraBonnie.style.opacity = 1;
     }
@@ -1485,11 +1490,11 @@ function checkAnimatronicsInOffice(){
 //  ====================================================================================
 
 function handleKeyboardInput(event){
-    if      (event.key.toLowerCase() == "b") {
+    // if      (event.key.toLowerCase() == "b") {
 
-        toggleTestBonnieAppearance();
-    }
-    else if (event.key.toLowerCase() == "c") {
+    //     toggleTestBonnieAppearance();
+    // }
+    if (event.key.toLowerCase() == "c") {
 
         toggleTestChicaAppearance();
     }

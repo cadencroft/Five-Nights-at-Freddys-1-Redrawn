@@ -176,6 +176,12 @@ I am a Software Engineering and Data Science Mathematics student at IUP, and I a
 - Added functionality that detects if any animatronic is in the office, and if so kills the player with that animatronics jumpscare when the monitor is flipped down. When `toggleMonitor` is called and the monitor is flipping down, it will check if any animatronics are in the office. If so, `killPlayer(animatronic)` is called which jumpscares the player and ends the game. 
 - The funciton `killPlayer` was changed and no longer selects a random animatronic to kill the player. Instead, it is given the animatronic and plays its jumpscare.
 
+# 12/29/26
+- Removed the Test Bonnie features to force Bonnie's sprite to appear at the door when b is pressed
+- If an animatronic moves, it would display the animatronics on the current selected camera regardless if the monitor is up or down. Now it only shows it if the monitor is up
+- If Bonnie's location is leftDoor, his sprite appears at the left door and left window when the light turns on.
+
+
 
 
 ## **Problems and Solutions**
