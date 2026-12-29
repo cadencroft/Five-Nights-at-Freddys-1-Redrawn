@@ -725,12 +725,15 @@ function advanceHour(){
 
     console.log("Advance Hour", gameState.currentHour); //TODO Debug
 
-        if (gameState.currentHour == 6){
+    if (gameState.currentHour == 6){
 
-            console.log("MADE IT TO 6AM!!!"); //TODO Debug
-            stopGameClock();
-            transitionIntoNightComplete();
-        }
+        console.log("MADE IT TO 6AM!!!"); //TODO Debug
+        stopGameClock();
+        transitionIntoNightComplete();
+    }
+
+    updateAnimatronicAILevelsDueToAdvanceHour();
+        
 
 };
 
@@ -1561,6 +1564,35 @@ function checkAnimatronicsInOffice(){
 };
 
 
+function updateAnimatronicAILevelsDueToAdvanceHour(){
+
+    if (gameState.currentHour == 2){
+        gameState.animatronics.bonnie.aiLevel++;
+
+        console.log("Increased Bonnie's AI Level by 1");
+    }
+
+    else if (gameState.currentHour == 3 ){
+        gameState.animatronics.bonnie.aiLevel++;
+        gameState.animatronics.chica.aiLevel++;
+        gameState.animatronics.foxy.aiLevel++;
+
+        console.log("Increased Bonnie's AI Level by 1");
+        console.log("Increased Chica's AI Level by 1");
+        console.log("Increased Foxy's AI Level by 1");
+    }
+
+    else if (gameState.currentHour == 4 ){
+        gameState.animatronics.bonnie.aiLevel++;
+        gameState.animatronics.chica.aiLevel++;
+        gameState.animatronics.foxy.aiLevel++;
+
+        console.log("Increased Bonnie's AI Level by 1");
+        console.log("Increased Chica's AI Level by 1");
+        console.log("Increased Foxy's AI Level by 1");
+    }
+
+};
 
 
 
