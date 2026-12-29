@@ -145,6 +145,43 @@ const gameConfiguration = {
         2: 0.2,
         3: 0.3,
         4: 0.4
+    },
+
+    animatronicAILevels : {
+        1: {
+            bonnie:  0,
+            chica:   0,
+            freddy:  0,
+            foxy:    0
+        },
+
+        2: {
+            bonnie:  3,
+            chica:   1,
+            freddy:  0,
+            foxy:    1
+        },
+
+        3: {
+            bonnie:  0,
+            chica:   5,
+            freddy:  1,
+            foxy:    2
+        },
+
+        4: {
+            bonnie:  2,
+            chica:   4,
+            freddy:  1,
+            foxy:    6
+        },
+
+        5: {
+            bonnie:  5,
+            chica:   7,
+            freddy:  3,
+            foxy:    5
+        },
     }
 }
 
@@ -1410,6 +1447,8 @@ function initializeAnimatronics(){
     gameState.animatronics.chica.location = "1a";
     gameState.animatronics.freddy.location = "1a";
     gameState.animatronics.foxy.location = "1c";
+
+    gameState.animatronics.bonnie.movementTimer = 0;
 
 };
 

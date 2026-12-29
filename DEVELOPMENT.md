@@ -181,7 +181,7 @@ I am a Software Engineering and Data Science Mathematics student at IUP, and I a
 - If an animatronic moves, it would display the animatronics on the current selected camera regardless if the monitor is up or down. Now it only shows it if the monitor is up
 - If Bonnie's location is leftDoor, his sprite appears at the left door and left window when the light turns on.
 - Added functionality that if Bonnie is at the left door and moves away and if the player has the left light turned on, it gets force turned off to show that Bonnie moved
-
+- Added dictionary that holds the animatronic AI levels for each night
 
 
 
